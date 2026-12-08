@@ -24,6 +24,30 @@
           "value": "确定单个有向环恰有四个连接点时的最小长度。四阶无边底图达到长度 16。下界适用于任意有限有向 DDM 底图及其任意给定的 DDM 标号。"
         }
       },
+      "review": {
+        "boundary_cases": "Bases of order below four cannot provide the four distinct attachment sites. The paper allows edgeless bases. For L ≥ 3 the weight is nonzero at every cycle vertex under an injective labeling.",
+        "correspondence": {
+          "conclusion": "Length 16 is attained and bounds every possible length from below.",
+          "correspondence": "Fin 1 × Fin L enumerates the single directed cycle. The weighted join uses the exact two signs and the filtered base vertices count the attachment sites. IsLeast expresses both attainment and the universal lower bound.",
+          "definitions": "Definitions 1.1–1.2 define the weight and DDM labeling, and Definitions 1.4–1.5 define the zero-shift join and attachment count.",
+          "hypotheses": "Use any finite simple oriented DDM base with its specified consecutive labeling, one consistently directed cycle of length at least three, and disjoint consecutive labels above the base labels.",
+          "reviewer": "site-review-GRrnHELxxu3gX2vkRyAahzzaALHqrIfbUnuf7jvE9ig",
+          "scope": "The fixed p = 1 and s = 4 instance of Question 1.10, with feasibility over all finite oriented DDM bases and their labelings.",
+          "source_statement": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher, Questions of minimality for DDMOGs and cycle ornaments, arXiv:2611.10196v1, 6 November 2026, §1.2 Question 1.10 at p = 1 and s = 4."
+        },
+        "dependencies": "arXiv:2611.10196v1, Question 1.10, Definitions 1.1–1.2 and 1.4–1.5. The frozen target imports Mathlib. The independent proof check uses the pinned TrureTuring theorem and converts the two DDM predicates by cancellation of label products across arcs.",
+        "domains": "Finite simple oriented graphs, integer labels on positive consecutive intervals, and natural cycle length L ≥ 3.",
+        "evidence": {
+          "audit_sha256": "ee96f5bc67a23190f280469ae7c47f365afaf37733f9bd21084b3214b50227fb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5050911393ca1edd085772c7323153f2100d7ebb5cf2084a375b76eb4e353e19"
+        },
+        "nonvacuity": "The edgeless order-four base with labels 1 through 4, and cycle labels 5, 18, 6, 19, 9, 16, 8, 20, 10, 17, 12, 15, 11, 13, 7, 14 in cyclic order, realize the least length.",
+        "preparer": "site-publication-b2bc25b333cb36c68fceee68a7bd8554f65724d6",
+        "reviewer": "site-review-GRrnHELxxu3gX2vkRyAahzzaALHqrIfbUnuf7jvE9ig",
+        "source_sha256": "ea2c95de77404ddc3df1aeac5a29b2ae1a6edf7ba7639d96ae0bb9bb7885c3fe",
+        "target_digest": "b5578f4aecbbacdc0c3fedd1618f337983c5f9980538eb58ee85e5661f0e7f45"
+      },
       "source": {
         "authors": [
           "Roza Aceska",
@@ -37,7 +61,7 @@
         "revision": "b2bc25b333cb36c68fceee68a7bd8554f65724d6",
         "sha256": "ea2c95de77404ddc3df1aeac5a29b2ae1a6edf7ba7639d96ae0bb9bb7885c3fe"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b5578f4aecbbacdc0c3fedd1618f337983c5f9980538eb58ee85e5661f0e7f45"
     }
   }
