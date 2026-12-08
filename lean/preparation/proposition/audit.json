@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At L ≥ 3 predecessor and successor are distinct, so an injective cycle labeling makes their label difference nonzero.",
+      "clause": "one-directed-cycle",
+      "conclusion": "The indexed digraph has one cycle of length L.",
+      "definitions": "The unique copy has vertices Fin L and arcs from each vertex to its cyclic successor.",
+      "dependencies": "Fin arithmetic and Mathlib Digraph.",
+      "hypotheses": "L ≥ 3 follows the paper’s domain for simple consistently directed cycles.",
+      "nonvacuity": "The explicit length-16 labeling uses each of the 16 positions once.",
+      "quantifiers": "The cycle count is fixed at one. Feasibility ranges over natural lengths L with L ≥ 3.",
+      "scope_and_credit": "Question 1.10, arXiv:2611.10196v1, with p = 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Edgeless bases and isolates are allowed in §1.1. Four distinct incident base vertices force n ≥ 4.",
+      "clause": "oriented-ddm-base",
+      "conclusion": "The join retains g on all base vertices.",
+      "definitions": "Asymmetric adjacency forbids loops and opposite arcs. The labeling is a bijection onto 1 through n with common incoming-minus-outgoing weight.",
+      "dependencies": "Definitions 1.1–1.2 and Mathlib finite sums and intervals.",
+      "hypotheses": "The base has the given DDM labeling g.",
+      "nonvacuity": "The edgeless Fin 4 base has DDM labels 1 through 4.",
+      "quantifiers": "Each feasible L has a witness consisting of a finite vertex type, an oriented base graph and a specified labeling. The lower bound covers all such witnesses.",
+      "scope_and_credit": "Definition 1.2 credits Altman et al. The paper’s restriction to nontrivial DDMOGs in Question 1.12 is specific to that different question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The intervals are disjoint and all their labels are positive.",
+      "clause": "consecutive-cycle-labels",
+      "conclusion": "Sum.elim g h preserves the labels of each part and uses all integers 1 through n+L once.",
+      "definitions": "The sum type separates the base and cycle. The cycle has cardinality L and the integer interval starts at n+1.",
+      "dependencies": "Definition 1.5 and its equation (1).",
+      "hypotheses": "The base label interval is 1 through n.",
+      "nonvacuity": "On the order-four base the witness permutes labels 5 through 20.",
+      "quantifiers": "Feasibility requires one bijective h on the entire disjoint cycle.",
+      "scope_and_credit": "Definition 1.5 cites Aceska, Lort and Ripperger [2].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero weight creates no arc because g is positive. A nonzero magnitude absent from the base fails the attachment predicate.",
+      "clause": "zero-shift-cross-arcs",
+      "conclusion": "Both internal arc sets survive and each cross arc cancels the internal weight at its cycle endpoint.",
+      "definitions": "The weight is the label of the predecessor minus that of the successor. Positive weight sends an arc to the base label of that magnitude. Negative weight reverses it.",
+      "dependencies": "Definition 1.1 gives the weight, Definition 1.4 gives the signed arcs, and Definition 1.5 selects shift zero.",
+      "hypotheses": "At shift zero a nonzero magnitude must match a base label, equivalent to being at most n because g labels 1 through n.",
+      "nonvacuity": "The witness uses magnitudes 1, 2, 3 and 4 on a base of order four.",
+      "quantifiers": "At each cycle vertex x the weight determines whether a cross arc is present, its unique base endpoint and its direction.",
+      "scope_and_credit": "The weighted join comes from Aceska et al. [1]. Definition 1.5 specializes to the unshifted join.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The common integer weight is zero on every nonempty graph with a positive labeling because the label-weighted sum cancels edge by edge. The empty graph also admits constant zero.",
+      "clause": "combined-ddm-and-four-sites",
+      "conclusion": "The predicate expresses exactly four attachment vertices in the sense of Definition 1.5.",
+      "definitions": "The filtered finset counts the base endpoint once even if it meets several arcs. The join must be oriented and its combined labeling must be DDM.",
+      "dependencies": "Definition 1.5 and equation (1), and the balance condition in Theorem 1.7.",
+      "hypotheses": "The label intervals, join rule and original DDM base are as above.",
+      "nonvacuity": "At magnitude 1, 2, 3 and 4 the witness gives matching positive and negative label sums 31, 37, 19 and 13, respectively.",
+      "quantifiers": "The given g and the chosen h are tested together, and distinct base vertices incident to a cross arc in either direction are counted.",
+      "scope_and_credit": "This is s = 4 in Question 1.10. Theorem 2.4 treats s = 2 for one cycle and Corollary 2.9 treats p = s = 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The four-site balance and the length-13 and length-15 exclusion certificates give the lower bound across all allowed base orders.",
+      "clause": "attained-minimum",
+      "conclusion": "The minimum is attained at L = 16.",
+      "definitions": "IsLeast combines set membership at 16 and a lower bound for every member.",
+      "dependencies": "The frozen proposition uses Mathlib. The solution uses both parts of TrureTuring’s oneCycle_fourNode_minimum at commit 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea.",
+      "hypotheses": "A length belongs to the set precisely when it has a single directed cycle satisfying the unshifted four-site attachment predicate.",
+      "nonvacuity": "The second conjunct of oneCycle_fourNode_minimum supplies the edgeless order-four witness.",
+      "quantifiers": "The witness need only use one labeled base. The bound ranges over all lengths feasible on any finite oriented base and any given DDM labeling.",
+      "scope_and_credit": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher posed the general question in 2026. The pinned TrureTuring theorem supplies the answer for p = 1 and s = 4.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5050911393ca1edd085772c7323153f2100d7ebb5cf2084a375b76eb4e353e19",
+  "repository": "lean4human/L4H-20261208-142407-C6F8-DDMOGOneCycleFourAttachmentVerticesMinimumLength",
+  "reviewer_operation": "site-review-GRrnHELxxu3gX2vkRyAahzzaALHqrIfbUnuf7jvE9ig",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen question fixes one directed cycle and four attachment vertices from Question 1.10 of arXiv:2611.10196v1. Definitions 1.1–1.2 and 1.4–1.5 give the finite oriented DDM base, the two consecutive label ranges, the unshifted arcs determined by signed internal cycle weights, the DDM labeling of the result, and the number of distinct base vertices involved. Feasibility has an existential labeled-base witness and IsLeast tests membership at 16 and the lower bound at every feasible length. Theorem 2.4 and Corollary 2.9 cover different parameter pairs. The original paper leaves this fixed pair open and the separately credited TrureTuring declaration establishes the numerical answer.",
+  "source_digest": "ea2c95de77404ddc3df1aeac5a29b2ae1a6edf7ba7639d96ae0bb9bb7885c3fe",
+  "target_id": "proposition"
+}

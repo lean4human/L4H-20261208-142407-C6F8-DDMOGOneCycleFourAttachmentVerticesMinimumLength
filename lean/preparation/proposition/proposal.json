@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a single directed cycle",
+      "id": "one-directed-cycle",
+      "lean_fragment": "abbrev FourNodeOneCycle.Positions (L : ℕ) := Fin 1 × Fin L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The finite simple oriented base $G$ may have any order $n$ and may be edgeless.",
+      "id": "oriented-ddm-base",
+      "lean_fragment": "Std.Asymm G.Adj ∧ FourNodeOneCycle.IsDDMLabeling G g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "label the disjoint cycle bijectively by $\\{n+1,\\ldots,n+L\\}$ via $h$",
+      "id": "consecutive-cycle-labels",
+      "lean_fragment": "Set.BijOn h Set.univ\n    (Set.Icc ((Fintype.card V : ℤ) + 1) ((Fintype.card V : ℤ) + Fintype.card W))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A zero weight adds no arc.",
+      "id": "zero-shift-cross-arcs",
+      "lean_fragment": "| .inl v, .inl u => G.Adj v u\n    | .inr x, .inr y => H.Adj x y\n    | .inl v, .inr x => FourNodeOneCycle.weight H h x = -g v\n    | .inr x, .inl v => FourNodeOneCycle.weight H h x = g v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The combined labeling must be DDM and exactly four distinct base vertices must be incident to cross arcs.",
+      "id": "combined-ddm-and-four-sites",
+      "lean_fragment": "Std.Asymm (FourNodeOneCycle.weightedJoin G g H h).Adj ∧\n  FourNodeOneCycle.IsDDMLabeling (FourNodeOneCycle.weightedJoin G g H h) (Sum.elim g h) ∧\n  (FourNodeOneCycle.attachmentVertices G g H h).card = 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Exhibit feasibility at length $16$ and prove that every feasible length is at least $16$.",
+      "id": "attained-minimum",
+      "lean_fragment": "IsLeast FourNodeOneCycle.feasibleLengths 16",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b2bc25b333cb36c68fceee68a7bd8554f65724d6",
+  "reading": {
+    "en": {
+      "contribution": "A consistently directed cycle can attach at four distinct vertices of an edgeless base at length 16. Every feasible length on any finite oriented DDM base with its given labeling is at least 16.",
+      "credit": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher posed Question 1.10 in arXiv:2611.10196v1. TrureTuring established this instance in oneCycle_fourNode_minimum at commit 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea.",
+      "motivation": "Question 1.10 asks for the least common cycle length of an ornament when the number of directed cycles and the number of attachment vertices are specified. Here those numbers are one and four.",
+      "statement": "Take $p=1$ and $s=4$ in Question 1.10. A length $L\\ge 3$ is feasible if a single directed cycle $\\overrightarrow{C_L}$ is a four-node ornament on some finite difference distance magic oriented graph with its given DDM labeling, using the unshifted weighted sum in Definitions 1.4 and 1.5. Prove that the least feasible length is $16$. Exhibit feasibility at length $16$ and prove that every feasible length is at least $16$.",
+      "title": "Minimum length of one directed cycle with exactly four attachment vertices"
+    },
+    "zh": {
+      "contribution": "长度 16 可在四阶无边底图上实现。对任意有限有向 DDM 底图及其给定标号，每个可行环长都至少为 16。",
+      "credit": "Roza Aceska、McKailyn Lort、Allison Ripperger 和 Zach Wilcher 在 arXiv:2611.10196v1 提出问题 1.10。TrureTuring 在固定提交 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea 的 oneCycle_fourNode_minimum 证明了本特例。",
+      "motivation": "问题 1.10 固定有向环数和连接点数，询问装饰可行的最小共同环长。本题取一个有向环和四个连接点。",
+      "statement": "取问题 1.10 中的 $p=1$ 和 $s=4$。设 $L\\ge 3$。若单个有向环 $\\overrightarrow{C_L}$ 可按定义 1.4 和 1.5 的零平移加权和附着于某个有限的差值距离幻和有向底图，并在该底图给定的 DDM 标号下构成恰有四个连接点的装饰，则称 $L$ 可行。证明最小可行长度是 $16$，即给出长度 $16$ 的构造，并证明每个可行长度均至少为 $16$。",
+      "title": "单个有向环恰有四个连接点时的最小长度"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-142407-C6F8-DDMOGOneCycleFourAttachmentVerticesMinimumLength",
+  "review_scope": {
+    "boundary_cases": "Bases of order below four cannot provide the four distinct attachment sites. The paper allows edgeless bases. For L ≥ 3 the weight is nonzero at every cycle vertex under an injective labeling.",
+    "correspondence": {
+      "conclusion": "Length 16 is attained and bounds every possible length from below.",
+      "correspondence": "Fin 1 × Fin L enumerates the single directed cycle. The weighted join uses the exact two signs and the filtered base vertices count the attachment sites. IsLeast expresses both attainment and the universal lower bound.",
+      "definitions": "Definitions 1.1–1.2 define the weight and DDM labeling, and Definitions 1.4–1.5 define the zero-shift join and attachment count.",
+      "hypotheses": "Use any finite simple oriented DDM base with its specified consecutive labeling, one consistently directed cycle of length at least three, and disjoint consecutive labels above the base labels.",
+      "reviewer": "site-review-GRrnHELxxu3gX2vkRyAahzzaALHqrIfbUnuf7jvE9ig",
+      "scope": "The fixed p = 1 and s = 4 instance of Question 1.10, with feasibility over all finite oriented DDM bases and their labelings.",
+      "source_statement": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher, Questions of minimality for DDMOGs and cycle ornaments, arXiv:2611.10196v1, 6 November 2026, §1.2 Question 1.10 at p = 1 and s = 4."
+    },
+    "dependencies": "arXiv:2611.10196v1, Question 1.10, Definitions 1.1–1.2 and 1.4–1.5. The frozen target imports Mathlib. The independent proof check uses the pinned TrureTuring theorem and converts the two DDM predicates by cancellation of label products across arcs.",
+    "domains": "Finite simple oriented graphs, integer labels on positive consecutive intervals, and natural cycle length L ≥ 3.",
+    "nonvacuity": "The edgeless order-four base with labels 1 through 4, and cycle labels 5, 18, 6, 19, 9, 16, 8, 20, 10, 17, 12, 15, 11, 13, 7, 14 in cyclic order, realize the least length.",
+    "preparer": "site-publication-b2bc25b333cb36c68fceee68a7bd8554f65724d6",
+    "reviewer": "site-review-GRrnHELxxu3gX2vkRyAahzzaALHqrIfbUnuf7jvE9ig",
+    "source_sha256": "ea2c95de77404ddc3df1aeac5a29b2ae1a6edf7ba7639d96ae0bb9bb7885c3fe",
+    "target_digest": "b5578f4aecbbacdc0c3fedd1618f337983c5f9980538eb58ee85e5661f0e7f45"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roza Aceska",
+      "McKailyn Lort",
+      "Allison Ripperger",
+      "Zach Wilcher"
+    ],
+    "locator": "arXiv:2611.10196v1, §1.2 Question 1.10 at p = 1 and s = 4, using Definitions 1.4–1.5.",
+    "path": "README.md",
+    "prior_credit": "Aceska, Lort, Ripperger and Wilcher pose Question 1.10. Their Theorem 2.4 gives a single-cycle construction with two attachment vertices, and Corollary 2.9 settles four attachment vertices with four cycles. TrureTuring's fixed declaration oneCycle_fourNode_minimum gives an attained minimum of 16 at p = 1 and s = 4.",
+    "revision": "b2bc25b333cb36c68fceee68a7bd8554f65724d6",
+    "sha256": "ea2c95de77404ddc3df1aeac5a29b2ae1a6edf7ba7639d96ae0bb9bb7885c3fe"
+  },
+  "source_digest": "ea2c95de77404ddc3df1aeac5a29b2ae1a6edf7ba7639d96ae0bb9bb7885c3fe",
+  "sources": {
+    "README.md": {
+      "sha256": "ea2c95de77404ddc3df1aeac5a29b2ae1a6edf7ba7639d96ae0bb9bb7885c3fe"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nopen Classical in\n/-- The weight is the incoming neighbor label sum minus the outgoing sum. -/\nnoncomputable def FourNodeOneCycle.weight {V : Type} [Fintype V]\n    (G : Digraph V) (g : V → ℤ) (v : V) : ℤ :=\n  (∑ u, if u ∈ {u | G.Adj u v} then g u else 0) -\n    (∑ u, if u ∈ {u | G.Adj v u} then g u else 0)\n\n/-- A DDM labeling uses labels 1 through the order and has a common weight. -/\ndef FourNodeOneCycle.IsDDMLabeling {V : Type} [Fintype V]\n    (G : Digraph V) (g : V → ℤ) : Prop :=\n  Set.BijOn g Set.univ (Set.Icc (1 : ℤ) (Fintype.card V : ℤ)) ∧\n    ∃ k : ℤ, ∀ v, FourNodeOneCycle.weight G g v = k\n\n/-- A single copy of a consistently directed cycle. -/\nabbrev FourNodeOneCycle.Positions (L : ℕ) := Fin 1 × Fin L\n\ndef FourNodeOneCycle.cycle (L : ℕ) [NeZero L] :\n    Digraph (FourNodeOneCycle.Positions L) :=\n  ⟨fun x y => y = (x.1, x.2 + 1)⟩\n\n/-- Definition 1.4 at shift zero. An ornament vertex of positive weight a\nsends an arc to the base vertex labeled a. Negative weight reverses the arc. -/\nnoncomputable def FourNodeOneCycle.weightedJoin {V W : Type} [Fintype W]\n    (G : Digraph V) (g : V → ℤ) (H : Digraph W) (h : W → ℤ) : Digraph (V ⊕ W) where\n  Adj\n    | .inl v, .inl u => G.Adj v u\n    | .inr x, .inr y => H.Adj x y\n    | .inl v, .inr x => FourNodeOneCycle.weight H h x = -g v\n    | .inr x, .inl v => FourNodeOneCycle.weight H h x = g v\n\nopen Classical in\n/-- Count the distinct base vertices incident to cross arcs. -/\nnoncomputable def FourNodeOneCycle.attachmentVertices {V W : Type} [Fintype V] [Fintype W]\n    (G : Digraph V) (g : V → ℤ) (H : Digraph W) (h : W → ℤ) : Finset V :=\n  Finset.univ.filter fun v => ∃ x,\n    (FourNodeOneCycle.weightedJoin G g H h).Adj (.inl v) (.inr x) ∨\n    (FourNodeOneCycle.weightedJoin G g H h).Adj (.inr x) (.inl v)\n\n/-- Definition 1.5 with exactly four attachment vertices and the given base labeling. -/\ndef FourNodeOneCycle.IsAttachment {V W : Type} [Fintype V] [Fintype W]\n    (G : Digraph V) (g : V → ℤ) (H : Digraph W) (h : W → ℤ) : Prop :=\n  Set.BijOn h Set.univ\n    (Set.Icc ((Fintype.card V : ℤ) + 1) ((Fintype.card V : ℤ) + Fintype.card W)) ∧\n  (∀ x, FourNodeOneCycle.weight H h x = 0 ∨\n    ∃ v, |FourNodeOneCycle.weight H h x| = g v) ∧\n  Std.Asymm (FourNodeOneCycle.weightedJoin G g H h).Adj ∧\n  FourNodeOneCycle.IsDDMLabeling (FourNodeOneCycle.weightedJoin G g H h) (Sum.elim g h) ∧\n  (FourNodeOneCycle.attachmentVertices G g H h).card = 4\n\n/-- A feasible length is realized on a finite oriented base with a DDM labeling. -/\ndef FourNodeOneCycle.feasibleLengths : Set ℕ :=\n  {L | ∃ hL : 3 ≤ L, letI : NeZero L := ⟨by omega⟩\n    ∃ (V : Type) (_ : Fintype V) (G : Digraph V) (g : V → ℤ)\n      (h : FourNodeOneCycle.Positions L → ℤ),\n      Std.Asymm G.Adj ∧ FourNodeOneCycle.IsDDMLabeling G g ∧\n        FourNodeOneCycle.IsAttachment G g (FourNodeOneCycle.cycle L) h}\n\n/-- At p = 1 and s = 4, length sixteen is feasible and is a lower bound. -/\ndef wishpool_target_prop : Prop :=\n  IsLeast FourNodeOneCycle.feasibleLengths 16\n",
+    "state": "preparing",
+    "target_digest": "b5578f4aecbbacdc0c3fedd1618f337983c5f9980538eb58ee85e5661f0e7f45"
+  },
+  "target_id": "proposition"
+}
