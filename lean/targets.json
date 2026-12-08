@@ -9,5 +9,36 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-142407-C6F8-DDMOGOneCycleFourAttachmentVerticesMinimumLength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Take $p=1$ and $s=4$ in Question 1.10. A length $L\\ge 3$ is feasible if a single directed cycle $\\overrightarrow{C_L}$ is a four-node ornament on some finite difference distance magic oriented graph with its given DDM labeling, using the unshifted weighted sum in Definitions 1.4 and 1.5. Prove that the least feasible length is $16$. Exhibit feasibility at length $16$ and prove that every feasible length is at least $16$.",
+          "title": "Minimum length of one directed cycle with exactly four attachment vertices",
+          "value": "Determines the least length of one consistently directed cycle with exactly four attachment vertices. A four-vertex edgeless base attains length 16. The lower bound applies to every finite oriented DDM base and every given DDM labeling."
+        },
+        "zh": {
+          "statement": "取问题 1.10 中的 $p=1$ 和 $s=4$。设 $L\\ge 3$。若单个有向环 $\\overrightarrow{C_L}$ 可按定义 1.4 和 1.5 的零平移加权和附着于某个有限的差值距离幻和有向底图，并在该底图给定的 DDM 标号下构成恰有四个连接点的装饰，则称 $L$ 可行。证明最小可行长度是 $16$，即给出长度 $16$ 的构造，并证明每个可行长度均至少为 $16$。",
+          "title": "单个有向环恰有四个连接点时的最小长度",
+          "value": "确定单个有向环恰有四个连接点时的最小长度。四阶无边底图达到长度 16。下界适用于任意有限有向 DDM 底图及其任意给定的 DDM 标号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roza Aceska",
+          "McKailyn Lort",
+          "Allison Ripperger",
+          "Zach Wilcher"
+        ],
+        "locator": "arXiv:2611.10196v1, §1.2 Question 1.10 at p = 1 and s = 4, using Definitions 1.4–1.5.",
+        "path": "README.md",
+        "prior_credit": "Aceska, Lort, Ripperger and Wilcher pose Question 1.10. Their Theorem 2.4 gives a single-cycle construction with two attachment vertices, and Corollary 2.9 settles four attachment vertices with four cycles. TrureTuring's fixed declaration oneCycle_fourNode_minimum gives an attained minimum of 16 at p = 1 and s = 4.",
+        "revision": "b2bc25b333cb36c68fceee68a7bd8554f65724d6",
+        "sha256": "ea2c95de77404ddc3df1aeac5a29b2ae1a6edf7ba7639d96ae0bb9bb7885c3fe"
+      },
+      "state": "preparing",
+      "target_digest": "b5578f4aecbbacdc0c3fedd1618f337983c5f9980538eb58ee85e5661f0e7f45"
+    }
+  }
 }
