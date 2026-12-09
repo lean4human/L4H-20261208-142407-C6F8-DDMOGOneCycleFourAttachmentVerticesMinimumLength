@@ -1,4 +1,4 @@
--- trureturing-ref: 41755ac3687c430a88027279284c44f4c021fe0b
+-- trureturing-ref: 847ed823c1efdbdc1863f9618201a682a3a8507d
 import Target
 import D5.S3.Combinatorics.EdgeLabeling.DDMOGFourNodeOneCycle.Minimum
 
